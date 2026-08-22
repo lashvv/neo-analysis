@@ -1,0 +1,54 @@
+.home-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #0b0f19;
+  color: #e5e7eb;
+  font-family: "Figtree", sans-serif;
+}
+
+.home-header {
+  padding: 1.5rem 2rem;
+}
+.home-header__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.home-intro {
+  flex: 1;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.home-intro__heading {
+  font-size: 2.5rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+.home-intro__text {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #9ca3af;
+  margin-bottom: 1.25rem;
+}
+.home-intro__cta {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.75rem 1.5rem;
+  background-color: #4f46e5;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  width: -moz-fit-content;
+  width: fit-content;
+  transition: background-color 0.15s ease;
+}
+.home-intro__cta:hover {
+  background-color: #4338ca;
+}/*# sourceMappingURL=home.css.map */
