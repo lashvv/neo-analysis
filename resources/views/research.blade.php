@@ -33,7 +33,7 @@
                     <h3 class="research-question__title">Is there a relationship between distance and relative velocity?</h3>
 
                     <div class="research-plot">
-                        {{-- PLACEHOLDER: dist vs v_rel scatter plot --}}
+                        <iframe src="{{ asset('interactive_plots/Distance vs Speed at close approach.html') }}" frameborder="0"></iframe>
                     </div>
 
                     <p class="research-question__answer">
@@ -48,12 +48,12 @@
                 <div class="research-question">
                     <h3 class="research-question__title">What does the distribution of close-approach distances look like?</h3>
 
-                    <div class="research-plot">
-                        {{-- PLACEHOLDER: distance histogram --}}
+                    <div class="research-plot research-plot--wide">
+                        <iframe src="{{ asset('interactive_plots/Distribution of close-approach distances.html') }}" frameborder="0"></iframe>
                     </div>
 
                     <div class="research-plot">
-                        {{-- PLACEHOLDER: bin count vs r^2 prediction plot --}}
+                        <iframe src="interactive_plots/Bin count vs distance — checking if it follows r² scaling.html" frameborder="0"></iframe>
                     </div>
 
                     <p class="research-question__answer">
@@ -70,9 +70,6 @@
                 <div class="research-question">
                     <h3 class="research-question__title">How many objects passed closer than the Moon, or closer than geostationary satellites?</h3>
 
-                    <div class="research-plot">
-                        {{-- PLACEHOLDER: threshold comparison chart --}}
-                    </div>
 
                     <p class="research-question__answer">
                         1,712 objects (3.35%) passed closer than the Moon's average distance
@@ -88,7 +85,7 @@
                     <h3 class="research-question__title">What are the fastest and slowest recorded relative velocities?</h3>
 
                     <div class="research-plot">
-                        {{-- PLACEHOLDER: fastest/slowest table or chart --}}
+                        <iframe src="{{ asset('interactive_plots/Size (h) vs Relative Velocity.html') }}" frameborder="0"></iframe>
                     </div>
 
                     <p class="research-question__answer">
@@ -102,13 +99,38 @@
                         "1999 J6", plausibly explained by comets generally having more eccentric
                         orbits than typical asteroids.
                     </p>
+
+                    <p class="research-question__answer">
+                        The scatter plot confirms the r = -0.41 correlation: there's a visible downward 
+                        trend, with larger objects (lower h, left side) reaching higher velocities 
+                        (up to 40+ km/s) and smaller objects (higher h, right side) clustering mostly 
+                        under 15-20 km/s.
+
+                        The relationship isn't a tight line — it's more of a fan shape. Large objects 
+                        show a wide spread of possible speeds (both slow and very fast), while small 
+                        objects are heavily concentrated at lower speeds with few fast outliers. This 
+                        suggests being large doesn't guarantee high speed, but being small does seem 
+                        to make a very fast approach less likely.
+                    </p>
+
+                    <p class="research-question__answer">
+                        ### Caveat on the h vs v_rel relationship <br>
+
+                        This pattern is more likely a detection-bias artifact than a real physical 
+                        relationship. Small, fast-moving objects are the hardest category to detect — 
+                        they're only bright enough to spot when very close to Earth, and high speed 
+                        shortens the window available to catch and confirm them. Large objects don't 
+                        suffer this limitation, since they're detectable from farther away regardless 
+                        of speed. So the dataset likely underrepresents fast-moving small asteroids, 
+                        rather than showing that small asteroids are actually slower on average.
+                    </p>
                 </div>
 
                 <div class="research-question">
                     <h3 class="research-question__title">Does relative velocity have a typical range?</h3>
 
                     <div class="research-plot">
-                        {{-- PLACEHOLDER: v_rel distribution histogram --}}
+                        <iframe src="{{ asset('interactive_plots/Distribution of Relative Velocity.html') }}" frameborder="0"></iframe>
                     </div>
 
                     <p class="research-question__answer">
@@ -129,30 +151,10 @@
                 <h2 class="research-category__title">Size-Related</h2>
 
                 <div class="research-question">
-                    <h3 class="research-question__title">Is there a relationship between size (h) and speed?</h3>
-
-                    <div class="research-plot">
-                        {{-- PLACEHOLDER: h vs v_rel scatter plot --}}
-                    </div>
-
-                    <p class="research-question__answer">
-                        A moderate correlation was found between h and v_rel (r = -0.41). Since
-                        lower h means a larger object, larger objects tend to reach higher speeds,
-                        and smaller objects cluster at lower speeds. This is very likely a
-                        detection-bias artifact rather than a real physical relationship: fast
-                        small objects are only bright enough to detect in a brief window near
-                        closest approach, and high speed shortens that window before they can be
-                        photographed and confirmed. Large objects don't face this limitation. In
-                        short: this pattern most likely reflects what we're able to observe, not
-                        how asteroids actually behave.
-                    </p>
-                </div>
-
-                <div class="research-question">
                     <h3 class="research-question__title">Is there a relationship between size (h) and distance?</h3>
 
                     <div class="research-plot">
-                        {{-- PLACEHOLDER: h vs dist scatter plot --}}
+                        <iframe src="{{ asset('interactive_plots/h vs Distance — Are Bigger Objects Only Detected Farther Away.html') }}" frameborder="0"></iframe>
                     </div>
 
                     <p class="research-question__answer">
@@ -170,11 +172,11 @@
                     <h3 class="research-question__title">Does the h size proxy actually hold up against real measured diameters?</h3>
 
                     <div class="research-plot">
-                        {{-- PLACEHOLDER: h vs diameter scatter plot (linear) --}}
+                        <iframe src="{{ asset('interactive_plots/h vs Diameter - does the Size Proxy Hold Up.html') }}" frameborder="0"></iframe>
                     </div>
 
                     <div class="research-plot">
-                        {{-- PLACEHOLDER: h vs diameter scatter plot (log scale) --}}
+                        <iframe src="{{ asset('interactive_plots/h vs Diameter (log scale) — Does the Size Proxy Hold Up.html') }}" frameborder="0"></iframe>
                     </div>
 
                     <p class="research-question__answer">
@@ -196,10 +198,6 @@
                 <div class="research-question">
                     <h3 class="research-question__title">Which objects have the most uncertain approach times, and why?</h3>
 
-                    <div class="research-plot">
-                        {{-- PLACEHOLDER: most-uncertain approaches table/chart --}}
-                    </div>
-
                     <p class="research-question__answer">
                         The 20 approaches with the highest timing uncertainty all cluster tightly
                         around ~10 days of uncertainty — a surprisingly narrow band, suggesting a
@@ -208,7 +206,10 @@
                         and far future, and mostly have low orbit_id values (objects whose orbits
                         have only been refined a handful of times) along with moderate-to-high h
                         values. High timing uncertainty appears driven by a combination of limited
-                        observation history and temporal distance from the present.
+                        observation history and temporal distance from the present. <br> <br>
+                        Overall: high timing uncertainty is driven by a combination of limited 
+                        observation history (few orbit refinements) and temporal distance from the 
+                        present (both past and future), not by any single dominant factor.
                     </p>
                 </div>
             </section>
@@ -223,7 +224,7 @@
                     <h3 class="research-question__title">Has the number of recorded close approaches increased over time?</h3>
 
                     <div class="research-plot">
-                        {{-- PLACEHOLDER: close approaches over time line chart --}}
+                        <iframe src="{{ asset('interactive_plots/Close Approaches Over Time.html') }}" frameborder="0"></iframe>
                     </div>
 
                     <p class="research-question__answer">
@@ -243,7 +244,7 @@
                     <h3 class="research-question__title">Are there seasonal patterns in detection?</h3>
 
                     <div class="research-plot">
-                        {{-- PLACEHOLDER: monthly detection bar chart --}}
+                        <iframe src="{{ asset('interactive_plots/Close Approaches by Month (2000-2026).html') }}" frameborder="0"></iframe>
                     </div>
 
                     <p class="research-question__answer">
